@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: after-the-disc-memory-player
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py && gunicorn --bind 0.0.0.0:$PORT app:application
+    healthCheckPath: /api/discs
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: after-the-disc-memory-db
+          property: connectionString
+databases:
+  - name: after-the-disc-memory-db
+    plan: free

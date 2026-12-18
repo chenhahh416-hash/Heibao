@@ -1,0 +1,2 @@
+gunicorn>=23,<28
+psycopg[binary]>=3.2,<4
